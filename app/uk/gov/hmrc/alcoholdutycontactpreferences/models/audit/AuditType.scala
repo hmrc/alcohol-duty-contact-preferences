@@ -16,12 +16,18 @@
 
 package uk.gov.hmrc.alcoholdutycontactpreferences.models.audit
 
-import enumeratum._
+import play.api.libs.json.{Format, JsError, JsResult, JsString, JsSuccess, JsValue}
 
-sealed trait AuditType extends EnumEntry
+enum AuditType:
+  case EmailBounced
 
-object AuditType extends Enum[AuditType] {
-  val values = findValues
+object AuditType {
+  implicit val format: Format[AuditType] = new Format[AuditType] {
+    def reads(json: JsValue): JsResult[AuditType] = json match {
+      case JsString("EmailBounced") => JsSuccess(EmailBounced)
+      case _                        => JsError("Invalid AuditType")
+    }
 
-  case object EmailBounced extends AuditType
+    def writes(auditType: AuditType): JsValue = JsString(auditType.toString)
+  }
 }
