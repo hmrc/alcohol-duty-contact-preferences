@@ -18,5 +18,5 @@ package uk.gov.hmrc.alcoholdutycontactpreferences.models.audit
 
 trait AuditEventDetail {
   protected val _auditType: AuditType
-  lazy val auditType = _auditType.entryName
+  lazy val auditType: String = _auditType.toString
 }
