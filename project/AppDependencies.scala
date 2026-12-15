@@ -2,9 +2,9 @@ import sbt.*
 
 object AppDependencies {
 
-  private val bootstrapVersion = "10.10.0"
-  private val hmrcMongoVersion = "2.15.0"
-  private lazy val logbackVersion       = "1.6.8"
+  private val bootstrapVersion    = "10.10.0"
+  private val hmrcMongoVersion    = "2.15.0"
+  private lazy val logbackVersion = "1.6.8"
 
   val compile: Seq[ModuleID] = Seq(
     "org.typelevel"     %% "cats-core"                 % "2.13.0",
